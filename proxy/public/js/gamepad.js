@@ -47,7 +47,8 @@ const PanelGamepad = (() => {
   function flattenAllMotors() {
     const list = [];
     for (const [toyId, info] of window.PanelApp.toyMotorsById.entries()) {
-      info.motors.forEach((m) => list.push({ toyId, action: m.action, maxSteps: m.maxSteps, label: `${info.name} — ${m.label || m.action}` }));
+      const toyLabel = info.displayName || info.name || toyId;
+      info.motors.forEach((m) => list.push({ toyId, action: m.action, maxSteps: m.maxSteps, label: `${toyLabel} — ${m.label || m.action}` }));
     }
     return list;
   }

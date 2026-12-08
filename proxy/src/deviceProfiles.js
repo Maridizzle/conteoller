@@ -74,7 +74,9 @@ function resolveProfile(toy) {
   }
 
   // Tier 1 already-harvested / Tier 2 already-cataloged from a prior run.
-  if (existing) return applyTransportConstraints(existing);
+  // A saved 'fallback' profile is the one exception: it was only ever a
+  // placeholder, so a catalog entry added later is allowed to replace it.
+  if (existing && existing.source !== 'fallback') return applyTransportConstraints(existing);
 
   // Tier 2 — catalog lookup by reported name.
   const cataloged = catalog.lookup(toy.name);
@@ -89,6 +91,8 @@ function resolveProfile(toy) {
     saveProfile(toy.id, profile);
     return applyTransportConstraints(profile);
   }
+
+  if (existing) return applyTransportConstraints(existing);
 
   // Tier 3 fallback — unknown toy, no harvest yet. Assume a single
   // vibrate channel (the safe universal default) until harvest or
