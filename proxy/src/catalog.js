@@ -61,6 +61,17 @@ const CATALOG = {
     motorCount: 1,
     motors: [{ action: 'Vibrate', type: 'Vibrate', label: 'Oscillation' }],
   },
+  // Electro clamps: two independently vibrating clamps. [USER-REPORTED /
+  // UNVERIFIED] — added from the owner's hands-on report that the pair
+  // responds separately; not confirmed against Lovense docs, which were
+  // unreachable at the time. Calibrate to make it ground truth.
+  gemini: {
+    motorCount: 2,
+    motors: [
+      { action: 'Vibrate1', type: 'Vibrate', label: 'Clamp 1' },
+      { action: 'Vibrate2', type: 'Vibrate', label: 'Clamp 2' },
+    ],
+  },
 };
 
 function lookup(name) {
